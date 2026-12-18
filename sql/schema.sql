@@ -10,7 +10,8 @@ CREATE TABLE produit (
     prix REAL,
     description TEXT,
     note INTEGER CHECK (note BETWEEN 1 AND 5),
-    photo TEXT
+    photo TEXT,
+    categorie_id INTEGER
 );
 
 INSERT INTO produit (nom, prix, description, note, photo) VALUES
@@ -28,3 +29,14 @@ INSERT INTO produit (nom, prix, description, note, photo) VALUES
 ('T-shirt enfant', 25000, 'T-shirt confortable', 4, 'kids-01.jpg'),
 ('Pantalon enfant', 35000, 'Pantalon décontracté', 5, 'kids-02.jpg'),
 ('Robe enfant', 40000, 'Robe élégante', 4, 'kids-03.jpg');
+
+ALTER TABLE produit ADD COLUMN categorie_id INTEGER;
+
+UPDATE produit SET categorie_id = 1
+WHERE nom IN ('Chemise homme', 'Pantalon homme', 'Veste homme');
+
+UPDATE produit SET categorie_id = 2
+WHERE nom IN ('Robe femme', 'Jupe femme', 'Chemisier femme');
+
+UPDATE produit SET categorie_id = 3
+WHERE nom IN ('T-shirt enfant', 'Pantalon enfant', 'Robe enfant');
